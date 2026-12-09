@@ -5,11 +5,65 @@
             "one NeoC version": "success", 
             "kit (linux/amd64)": "failure", 
             "kit (linux/arm64)": "failure", 
-            "spec (x86_64-apple-darwin)": "success", 
-            "spec (aarch64-apple-darwin)": "success"
+            "spec (aarch64-apple-darwin)": "success", 
+            "spec (x86_64-apple-darwin)": "success"
         }, 
-        "commit": "2f2ce01a9a967eaa22b25dcda85377491b147f45", 
+        "runtime": "0.3.0", 
         "run_number": 2, 
+        "platforms": {
+            "arm64": {
+                "coverage": {
+                    "features": {
+                        "total": 302, 
+                        "covered": 228
+                    }, 
+                    "units": {
+                        "total": 302, 
+                        "covered": 300
+                    }
+                }, 
+                "timings": {
+                    "decode_large": 5477.493, 
+                    "decode_small": 49.4005, 
+                    "encode_small": 47.538000000000004, 
+                    "encode_large": 5809.2725
+                }
+            }, 
+            "amd64": {
+                "coverage": {
+                    "features": {
+                        "total": 302, 
+                        "covered": 228
+                    }, 
+                    "units": {
+                        "total": 302, 
+                        "covered": 300
+                    }
+                }, 
+                "timings": {
+                    "decode_large": 4843.3505, 
+                    "decode_small": 41.717, 
+                    "encode_small": 39.94200000000001, 
+                    "encode_large": 4890.097
+                }
+            }
+        }, 
+        "run_id": 48212799987, 
+        "date": "2026-12-09T02:24:20Z", 
+        "commit": "2f2ce01a9a967eaa22b25dcda85377491b147f45", 
+        "status": "failure"
+    },
+    {
+        "attempt": 1, 
+        "jobs": {
+            "one NeoC version": "success", 
+            "kit (linux/amd64)": "failure", 
+            "kit (linux/arm64)": "failure", 
+            "spec (aarch64-apple-darwin)": "success", 
+            "spec (x86_64-apple-darwin)": "success"
+        }, 
+        "commit": "15c44660a9960133d1b436b5f3885a7c3d6e88b9", 
+        "run_number": 3, 
         "platforms": {
             "arm64": {
                 "coverage": {
@@ -23,11 +77,12 @@
                     }
                 }, 
                 "timings": {
-                    "decode_large": 5477.493, 
-                    "decode_small": 49.4005, 
-                    "encode_small": 47.538000000000004, 
-                    "encode_large": 5809.2725
-                }
+                    "decode_large": 5412.290999999999, 
+                    "decode_small": 48.302, 
+                    "encode_small": 48.0455, 
+                    "encode_large": 5706.653
+                }, 
+                "fingerprint": "29423e78d112c860a24f5c0b840c83a20fcd39095eaa0599058a908730aba1a7"
             }, 
             "amd64": {
                 "coverage": {
@@ -41,16 +96,17 @@
                     }
                 }, 
                 "timings": {
-                    "decode_large": 4843.3505, 
-                    "decode_small": 41.717, 
-                    "encode_small": 39.94200000000001, 
-                    "encode_large": 4890.097
-                }
+                    "decode_large": 4106.56, 
+                    "decode_small": 37.4435, 
+                    "encode_small": 33.2135, 
+                    "encode_large": 4056.7655
+                }, 
+                "fingerprint": "5b4825294b4081ec34c8e32d3c2a0618fa05b4b5db4606e33fa8fd0a6ff44c97"
             }
         }, 
-        "run_id": 48212799987, 
+        "run_id": 48281912497, 
         "status": "failure", 
-        "runtime": "0.3.0", 
-        "date": "2026-12-09T02:24:20Z"
+        "runtime": "0.3.1", 
+        "date": "2026-12-09T10:30:58Z"
     }
 ]
