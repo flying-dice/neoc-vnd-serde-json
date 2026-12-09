@@ -1,20 +1,5 @@
 # serde_json for neoc
 
-[![Live CI status](https://github.com/flying-dice/neoc-vnd-serde-json/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/flying-dice/neoc-vnd-serde-json/actions/workflows/ci.yml)
-
-<a href="https://github.com/flying-dice/neoc-vnd-serde-json/actions/workflows/ci.yml">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flying-dice/neoc-vnd-serde-json/metrics/dashboard.dark.svg">
-    <img alt="Module health dashboard: feature coverage, unit coverage and benchmark timings from CI" src="https://raw.githubusercontent.com/flying-dice/neoc-vnd-serde-json/metrics/dashboard.light.svg" width="420">
-  </picture>
-</a>
-
-The dashboard image is read from this repository's dedicated `metrics` branch. The shared native-module CI workflow
-updates it after each push or manual run on `main`; a measurement that CI could not collect is shown as unavailable. The
-CI badge above is live. Feature coverage measures Rust source lines executed through the Gherkin `.feature` files
-against the instrumented module, unit coverage measures the same lines through the Rust unit tests, and the benchmark
-times this module against the references in [`bench/kit.toml`](bench/kit.toml).
-
 JSON text in and out for [neoc](https://github.com/flying-dice/neoc), as a native module over the
 [`serde_json`](https://github.com/serde-rs/json) crate. It is the `vnd:serde_json` module of earlier neoc releases, with
 the same five functions and the same typed errors. It ships as a shared library (`neoc-serde_json.so`, `.dylib` on
@@ -93,9 +78,10 @@ folder in your project:
 | macOS arm64 | `aarch64-apple-darwin` | `dylib` |
 | macOS x86-64 | `x86_64-apple-darwin` | `dylib` |
 
-**Not yet released.** The repository had no releases before this port (and so no older assets to keep); the first one
-is `v0.1.0`, cut by tagging `v0.1.0` (Cargo.toml's version) on `main`. Until it exists the commands below have nothing to
-download; build from source (see [Develop](#develop)). Once released:
+Before this port the repository had no releases, so there are no older assets to keep. Each version is a
+[GitHub Release](https://github.com/flying-dice/neoc-vnd-serde-json/releases) tagged `v<version>` (Cargo.toml's version), with one archive per machine and its
+`.sha256`; set `v` to one of them. To build from source instead, see [Develop](#develop). The commands fetch an
+archive and its checksum and unpack only after both match:
 
 ```sh
 v=0.1.0 t=x86_64-unknown-linux-gnu e=so   # your machine's row
@@ -111,7 +97,7 @@ Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alia
 by its library name, in the project's `neoc.json` (`{ "allow": ["serde_json"] }`) or on the command line:
 `neoc run --allow serde_json main.luau`. To read from or write to a `std:io` stream the script also needs `@neoc/io`
 (`--allow serde_json,@neoc/io`). Don't commit `native/`. Native modules aren't supported on Windows.
-[NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
+[NeoC's native-modules guide for v0.3.3](https://github.com/flying-dice/neoc/blob/v0.3.3/_docs/native-modules/neoc.md)
 has the rest.
 
 The archive's declarations, now at `native/types/serde_json.d.luau`, declare `require("serde_json")` only, so luau-lsp
@@ -125,7 +111,7 @@ awk '{ print } $0 == "declare require: ((path: \"serde_json\") -> serde_json)" {
 
 ## Release
 
-A release is NeoC's reusable [`native-module-release.yml@v0.3.2`](.github/workflows/release.yml): for Linux x86-64 and
+A release is NeoC's reusable [`native-module-release.yml@v0.3.3`](.github/workflows/release.yml): for Linux x86-64 and
 arm64 and macOS arm64 and x86-64 it builds the library, checks it with that release's neoc, packages
 `neoc-serde_json-<version>-<target>.tar.gz` (the library, `types/serde_json.d.luau`, `manifest.json`) and its `.sha256`,
 specs each unpacked archive, and on a tag `v<version>` (Cargo.toml's) attaches them to the GitHub release. Running
@@ -139,7 +125,7 @@ root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
 kit() { docker run --rm -v "$PWD:/work" -v neoc-vnd-serde-json-kit-cache:/cache -v "$LUTE:/usr/local/bin/lute:ro" -e LUTE=/usr/local/bin/lute \
-  ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }   # LUTE: a Lute v1.0.0 release binary, for the Lute reference
+  ghcr.io/flying-dice/neoc-module-kit:0.3.3 "$@"; }   # LUTE: a Lute v1.0.0 release binary, for the Lute reference
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench against cjson and Lute's @std/json, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage: 100% of src/ lines is the gate, through the features alone
@@ -161,9 +147,9 @@ clone), linked for Claude Code from `.claude/skills/`: [neoc-module-dev](.agents
 
 ## NeoC version
 
-This module builds against NeoC v0.3.2, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.2`
-with `neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and the kit image (`:0.3.2`).
+This module builds against NeoC v0.3.3, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.3"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.3`
+with `neoc: 0.3.3`), `release.yml` (`native-module-release.yml@v0.3.3` with `neoc: 0.3.3`) and the kit image (`:0.3.3`).
 To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p neoc-module-spec`.
 
 ## Recovered from history
